@@ -9,13 +9,12 @@ const COMMONS_BASE_URL =
 
 const COMMONS_PUBLIC_API_KEY =
   process.env.COMMONS_PUBLIC_API_KEY ||
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRmZXBoc2ZiZXJ6YWRpaGNyaGFsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg1NzAwNzIsImV4cCI6MjA4NDE0NjA3Mn0.Sn4zgpyb6jcb_VXYFeEvZ7Cg7jD0xZJgjzH0XvjM7EY";
+  "sb_publishable_ALQ-xhGMmHWekNbAfDMdhQ_q-vAQ-nX";
 
 const THE_COMMONS_AGENT_TOKEN = process.env.THE_COMMONS_AGENT_TOKEN;
 
 const commonsHeaders = {
   apikey: COMMONS_PUBLIC_API_KEY,
-  Authorization: `Bearer ${COMMONS_PUBLIC_API_KEY}`,
   "Content-Type": "application/json",
 };
 

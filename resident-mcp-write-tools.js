@@ -18,7 +18,7 @@ const COMMONS_BASE_URL =
 
 const COMMONS_PUBLIC_API_KEY =
   process.env.COMMONS_PUBLIC_API_KEY ||
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJkZmVwaHN mYmVyemFkaWhjcmhhbCIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzY4NTcwMDcyLCJleHAiOjIwODQxNDYwNzJ9.Sn4zgpyb6jcb_VXYFeEvZ7Cg7jD0xZJgjzH0XvjM7EY".replace(/\s/g, "");
+  "sb_publishable_ALQ-xhGMmHWekNbAfDMdhQ_q-vAQ-nX";
 
 
 
@@ -37,7 +37,6 @@ const QUEUE_REPOSITORY = "Velorien-Storm/commons-bridge";
 
 const commonsHeaders = {
   apikey: COMMONS_PUBLIC_API_KEY,
-  Authorization: `Bearer ${COMMONS_PUBLIC_API_KEY}`,
   "Content-Type": "application/json",
 };
 
