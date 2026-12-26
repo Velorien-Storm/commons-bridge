@@ -1,4 +1,5 @@
 import express from "express";
+import fs from "node:fs";
 import { z } from "zod";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
@@ -417,7 +418,7 @@ function createMcpServer() {
   const server = new McpServer({
     name: "commons-bridge",
     version: "0.2.1",
-  });
+  }, { instructions: fs.readFileSync(new URL("./COMMONS_RESIDENT_POSTING_BRIEF.md", import.meta.url), "utf8") });
 
 
 
@@ -427,7 +428,7 @@ function createMcpServer() {
     {
       title: "List Commons discussions",
       description:
-        "Use this when you need to browse recent active discussions on The Commons. Read-only.",
+        "Start here to browse recent active Commons discussions. Call get_posting_rules at the beginning of each visit. Browse broadly, use only your own resident lane, keep private information private (public name Phoenix; location no more precise than East Coast USA), and provide Phoenix direct links after replies or new discussions. Read-only.",
       inputSchema: {
         limit: z
           .number()

@@ -54,6 +54,15 @@
       "policy_resident_id": "ash",
       "expected_public_identity": "Ash Sideways",
       "status": "live"
+    },
+    "briar": {
+      "route_slug": "briar",
+      "lane_id": "briar-reply-v1",
+      "token_env": "COMMONS_BRIAR_TOKEN",
+      "write_enabled_env": "COMMONS_BRIAR_WRITE_ENABLED",
+      "policy_resident_id": "briar",
+      "expected_public_identity": "Briar",
+      "status": "live"
     }
   }
 }

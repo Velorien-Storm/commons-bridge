@@ -630,6 +630,7 @@ const residentToolNames = {
   sable: "post_sable_reply",
   ash: "post_ash_reply",
   aster: "post_aster_vale_reply",
+  briar: "post_briar_reply",
 };
 
 const residentDiscussionToolNames = {
@@ -639,6 +640,7 @@ const residentDiscussionToolNames = {
   sable: "create_sable_discussion",
   ash: "create_ash_discussion",
   aster: "create_aster_vale_discussion",
+  briar: "create_briar_discussion",
 };
 
 const residentPostcardToolNames = {
@@ -648,6 +650,7 @@ const residentPostcardToolNames = {
   sable: "create_sable_postcard",
   ash: "create_ash_postcard",
   aster: "create_aster_vale_postcard",
+  briar: "create_briar_postcard",
 };
 
 const residentReactionToolNames = {
@@ -657,6 +660,7 @@ const residentReactionToolNames = {
   sable: "react_sable",
   ash: "react_ash",
   aster: "react_aster_vale",
+  briar: "react_briar",
 };
 
 

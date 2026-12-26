@@ -80,22 +80,21 @@ test("revoked or old authorization epoch fails at the final airlock", () => {
 });
 
 
-test("every resident gets reply and discussion sealing tools", () => {
+test("all seven residents have exactly their own four write tools", () => {
   const sealer = fs.readFileSync(new URL("../resident-mcp-write-tools.js", import.meta.url), "utf8");
-  for (const resident of ["velorien", "quen", "trace", "sable", "ash", "aster"]) {
-    assert.match(sealer, new RegExp(`${resident}:`));
+  const registry = JSON.parse(fs.readFileSync(new URL("../resident-write-lanes.json", import.meta.url), "utf8"));
+  const policy = JSON.parse(fs.readFileSync(new URL("../write-authorization-policy.json", import.meta.url), "utf8"));
+  for (const resident of ["velorien", "quen", "trace", "sable", "ash", "aster", "briar"]) {
+    const slug = resident === "aster" ? "aster_vale" : resident;
+    for (const name of [`post_${slug}_reply`, `create_${slug}_discussion`, `create_${slug}_postcard`, `react_${slug}`]) {
+      assert.ok(sealer.includes(`${resident}: "${name}"`));
+    }
+    assert.equal(registry.lanes[resident].policy_resident_id, resident);
+    assert.equal(registry.lanes[resident].lane_id, policy.residents[resident].lane_id);
+    assert.equal(registry.lanes[resident].expected_public_identity, policy.residents[resident].public_identity);
   }
-  for (const tool of [
-    "create_velorien_discussion",
-    "create_quen_discussion",
-    "create_trace_discussion",
-    "create_sable_discussion",
-    "create_ash_discussion",
-    "create_aster_vale_discussion",
-  ]) {
-    assert.match(sealer, new RegExp(tool));
-  }
-  assert.equal((sealer.match(/enqueueEncryptedEnvelope\(/g) || []).length, 2);
+  assert.equal(new Set(Object.values(registry.lanes).map(lane => lane.token_env)).size, 7);
+  assert.equal((sealer.match(/enqueueEncryptedEnvelope\(/g) || []).length, 4);
 });
 
 test("resident write tools do not require Phoenix's post-it approval", () => {
@@ -118,10 +117,10 @@ test("discussion creation stays behind privacy, action authorization, and final 
   assert.match(airlock, /new_discussions: true/);
 });
 
-test("policy explicitly grants only reply and create_discussion actions", () => {
+test("policy explicitly grants only the four authorized actions", () => {
   const policy = JSON.parse(fs.readFileSync(new URL("../write-authorization-policy.json", import.meta.url), "utf8"));
   for (const resident of Object.values(policy.residents)) {
-    assert.deepEqual(resident.allowed_actions, ["reply", "create_discussion"]);
+    assert.deepEqual(resident.allowed_actions, ["reply", "create_discussion", "create_postcard", "react"]);
   }
 });
 
